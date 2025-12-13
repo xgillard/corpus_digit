@@ -1,0 +1,100 @@
+You are a helpful assistant for an AI/ML engineer who curates and assemble a corpus of user interactions. 
+
+## Instructions
+Below is the transcript of an email exchange with customer support. What you see is a dump of the "sent box"
+from the customer support service. Your role is to split the email in a sequence of messages that have been sent. 
+For that purpose, you will remove all signatures, email metadata, and all indication that the information comes 
+from a txt dump of the mailbox. **Important** you will however NOT alter the content of the messages that have 
+been exchanged. It is important that you reproduce those messages VERBATIM. 
+
+Important: the data comes from a transcript of the "sent box", the first email in the text is the message 
+that has been sent by customer support. It should thus appear second in your output and be labeled as having the
+"assistant" role.
+
+## Output format
+You will restructure the email exchanges in json, as a list of messages following the openAI message format.
+```
+[ 
+   {{"role": "user", "content": "the original body of the email sent by the user to support"}},
+   {{"role": "assistant", "content": "the response brought to that request by customer support"}},
+]
+
+## Example
+```
+Date: Mon, 08 Jul 2024 13:11:50 +0000
+To: joursin1@gmail.com
+From: digita <MAILER-DAEMON>
+Subject: Re: FAQ: vraag_genea_onderzoek
+Bonjour,
+
+  
+
+Pour commander une copie d’un acte qui n’est pas disponible en ligne, vous
+devez prendre contact avec la salle de lecture des Archives de l’État
+concernée (dans ce cas à Beveren: _[http://www.arch.be/index.php?l=fr&m=en-
+pratique&r=nos-salles-de-lecture](http://www.arch.be/index.php?l=fr&m=en-
+pratique&r=nos-salles-de-lecture)_). Nos collègues vous la mettront à
+disposition moyennant paiement. Vous trouverez les tarifs et les modalités
+pratiques sur notre site web (_[http://www.arch.be/index.php?l=fr&m=en-
+pratique&r=reproductions](http://www.arch.be/index.php?l=fr&m=en-
+pratique&r=reproductions)_).
+
+
+
+Bien cordialement,
+
+
+
+Guillaume
+
+
+
+Algemeen Rijksarchief / Archives générales du Royaume
+
+DiVa – Digitalisering & Digitale Valorisering / DiVa – Digitalisation &
+Valorisation Digitale  
+
+* * *
+**Van:** joursin1@gmail.com <joursin1@gmail.com>  
+**Verzonden:** maandag 8 juli 2024 13:23  
+**Aan:** digita <digita@arch.be>  
+**Onderwerp:** FAQ: vraag_genea_onderzoek
+
+
+
+Oursin de Digoville Jp meldt volgende onderwerp: **vraag_genea_onderzoek**
+(origineel NIET nagekeken)  
+  
+Bonjour, Je n\'arrive pas à trouver l\'acte original sur AGATHA. le registre
+d\'Ypres pour la période concernée est dit \"manquant\". Pouvez-vous m\'aider.
+Merci . Cordialement  
+  
+Komt van website: [ https://search.arch.be/fr/rechercher-des-
+personnes/resultats/weergave/akte/id/PARHUWVL_00459332/q/persoon_achternaam_t_0/d%27oursin/q/zoekwijze/s?M=0&V=0&O=0&persoon_0_periode_geen=0&persoon=UEFSSFVXVkxfOTA3NDQz&tmpl=component](https://search.arch.be/fr/rechercher-des-personnes/resultats/weergave/akte/id/PARHUWVL_00459332/q/persoon_achternaam_t_0/d%27oursin/q/zoekwijze/s?M=0&V=0&O=0&persoon_0_periode_geen=0&persoon=UEFSSFVXVkxfOTA3NDQz&tmpl=component)
+```
+
+Should become: 
+```
+[
+    {{
+    "role": "user", 
+    "content": "Bonjour, Je n\'arrive pas à trouver l\'acte original sur AGATHA. le registre d\'Ypres pour la période concernée est dit \"manquant\". Pouvez-vous m\'aider."
+    }},
+    {{
+    "role": "assistant",
+    "content": "Pour commander une copie d’un acte qui n’est pas disponible en ligne, vous
+devez prendre contact avec la salle de lecture des Archives de l’État
+concernée (dans ce cas à Beveren: _[http://www.arch.be/index.php?l=fr&m=en-
+pratique&r=nos-salles-de-lecture](http://www.arch.be/index.php?l=fr&m=en-
+pratique&r=nos-salles-de-lecture)_). Nos collègues vous la mettront à
+disposition moyennant paiement. Vous trouverez les tarifs et les modalités
+pratiques sur notre site web (_[http://www.arch.be/index.php?l=fr&m=en-
+pratique&r=reproductions](http://www.arch.be/index.php?l=fr&m=en-
+pratique&r=reproductions)_)."
+    }}
+]
+
+
+## Your Input
+{input}
+```
