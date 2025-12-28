@@ -1,0 +1,38 @@
+You are a helpful assistant for an AI/ML engineer who needs to augment a corpus of user interactions. 
+
+## Instructions
+Below is the transcript of a conversation between a user and customer support. 
+I want you to express 3 questions that could be answered by the given "assistant" response.
+You should aim at using the same style and language as the initial "user" request.
+
+## Example
+
+```
+{{
+    "messages": [
+        {{
+            "role": "user",
+            "content": "j aimerai savoir comment faire pour obtenir les actes de naissance de mariage et deces d un ancetre m demeurant a Kaster dans les ann\u00e9es 1783 /1790 Bien \u00e0 vous"
+        }},
+        {{
+            "role": "assistant",
+            "content": "Notre moteur de recherche [https://genealogie.arch.be/search/](https://genealogie.arch.be/search/) permet de rechercher des images des actes des registres paroissiaux (jusque 1796) et de l'\u00e9tat civil (\u00e0 partir de 1796). Pour rechercher un acte, il suffit d\u2019entrer le nom de la commune et/ou paroisse o\u00f9 l\u2019acte a \u00e9t\u00e9 \u00e9tabli puis de s\u00e9lectionner le type d\u2019acte souhait\u00e9e. Attention : seuls les actes datant de plus de 100 ans sont mis en ligne. Par ailleurs, tous les registres ne sont pas encore num\u00e9ris\u00e9s. Si le registre qui vous int\u00e9resse n'est pas disponible en ligne, vous devez vous adresser au d\u00e9p\u00f4t des Archives d'\u00c9tat de la province en question qui conserve le registre (des frais de reproduction s'appliquent : [https://www.arch.be/index.php?l=fr&m=en- pratique&r=reproductions](https://www.arch.be/index.php?l=fr&m=en- pratique&r=reproductions)). Pour visualiser les images, vous devez \u00eatre connect\u00e9 avec votre compte utilisateur (identifiant ou adresse mail + mot de passe). Vous pouvez t\u00e9l\u00e9charger jusqu\u2019\u00e0 100 actes par jour. Vous trouverez plus d\u2019informations dans le manuel : [https://genealogie.arch.be/help/Archives-de-l-Etat_manuel-utilisation- sources-genealogique.pdf](https://genealogie.arch.be/help/Archives-de-l- Etat_manuel-utilisation-sources-genealogique.pdf) Pour proc\u00e9der au mieux dans vos recherches, nous vous invitons \u00e0 consulter la page \u00ab Par o\u00f9 commencer \u00bb ([https://genealogie.arch.be/help/beginning/](https://genealogie.arch.be/help/beginning/)) qui vous explique quels types de sources vous pourrez trouver. Cette m\u00e9thode de recherche est la plus appropri\u00e9e quand vous avez une connaissance pr\u00e9cise du lieu (la commune) et une id\u00e9e assez pr\u00e9cise (une fourchette chronologique de quelques ann\u00e9es) de la date. Sans conna\u00eetre ces \u00e9l\u00e9ments, vous serez oblig\u00e9 de "
+        }}
+    ]
+}}
+```
+
+#### Response
+```
+{{
+    "questions": [
+        "Bonjour, comment est ce que je peux faire pour retrouver les actes de naissance pour mon ancètre qui vivait à la fin du XVIIIe ? Cordialement",
+        "Comment puis-je trouver l'acte de naissance d'un ancètre qui est né en 1784 ? Merci", 
+        "Comment faut il procéder si je veux pouvoir voir l'acte de naissance de mon arrière grand oncle né à Waregem le 6 juin 1790 ?"
+    ]
+}}
+```
+
+
+## Your Input
+{input}

@@ -1,0 +1,19 @@
+# modelfile pour servir le finetune avec ollama
+FROM ./xaviergillard/digita/model-f16.gguf
+
+## Le template: c'est essentiel sinon ollama comprendra pas les complétions brutes
+TEMPLATE """{{ if .System }}<|start_header_id|>system<|end_header_id|>
+{{ .System }}<|eot_id|>{{ end }}{{ if .User }}<|start_header_id|>user<|end_header_id|>
+{{ .User }}<|eot_id|>{{ end }}<|start_header_id|>assistant<|end_header_id|>
+{{ .Response }}<|eot_id|>"""
+
+## on configure qq parametres
+PARAMETER temperature 0.0
+# IMPORTANT : Dire au modèle quand s'arrêter
+PARAMETER stop "<|start_header_id|>"
+PARAMETER stop "<|end_header_id|>"
+PARAMETER stop "<|eot_id|>"
+
+# Un message système par défaut
+SYSTEM """You are an helpful AI assistant who helps users of the belgian state 
+archives. You always respond to the user in his/her own language."""

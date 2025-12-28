@@ -1,0 +1,119 @@
+You are a helpful assistant for an AI/ML engineer who curates and assemble a corpus of user interactions. 
+
+## Instructions
+Below is the transcript of a conversation between a user and customer support. 
+I want you to dertermine:
+1. if the user's request has been properly adressed in the assistant's reply (True, False).
+    **Important** in this case, forwarding the request to a colleague is **not** considered an appropriate response.
+2. if the user's request is related to the user facing a problem to log in on the platform (True, False).
+3. if the user's request is actually meant to report a problem in the available data (True, False).
+
+## Examples
+
+### Example 1
+#### Request
+```
+{{
+    "messages": [
+        {{
+            "role": "user",
+            "content": "Pas de deces de Melchior Alvarez a Bruxelles Saint-Gery le 2-9-1712"
+        }},
+        {{
+            "role": "assistant",
+            "content": "Nous vous remercions pour votre message. Nous allons faire v\u00e9rifier la base de donn\u00e9es par les b\u00e9n\u00e9voles qui la constituent, afin d\u2019identifier le probl\u00e8me et le cas \u00e9ch\u00e9ant corriger l\u2019erreur. Les corrections des erreurs qui nous sont signal\u00e9es via le moteur de recherche prennent du temps et d\u00e9pendent enti\u00e8rement des b\u00e9n\u00e9voles."
+        }}
+    ]
+}}
+```
+
+#### Response
+```
+{{
+    "properly_addresses_user_response": True,
+    "account_problem": False,
+    "user_reports_data_problem": True,
+}}
+```
+
+### Example 2
+#### Request
+```
+{{
+    "messages": [
+        {{
+            "role": "user",
+            "content": "Bonjour, depuis une quinzaine de jours, il m'est impossible de me connect\u00e9 sur le site o\u00f9 l'on peut consulter les archives alors que jusqu\u2019\u00e0 pr\u00e9sent tout se passait tr\u00e8s bien."
+        }},
+        {{
+            "role": "assistant",
+            "content": "Nous avons activ\u00e9 manuellement votre compte sur [https://genealogie.arch.be/](https://genealogie.arch.be/). Vous pouvez vous connecter soit avec votre identifiant marfos soit avec votre adresse mail [martine7711@hotmail.be](mailto:martine7711@hotmail.be) Si vous avez oubli\u00e9 votre mot de passe, vous pouvez en d\u00e9finir un nouveau en cliquant sur \u00ab Mot de passe oubli\u00e9 \u00bb sur [https://genealogie.arch.be/](https://genealogie.arch.be/). Indiquez ensuite l'adresse mail concern\u00e9e et cliquez sur \u00ab Envoyer \u00bb. Vous recevrez un mail pour d\u00e9finir un nouveau mot de passe et pourrez ensuite vous connecter \u00e0 nouveau."
+        }}
+    ]
+}}
+```
+
+#### Response
+```
+{{
+    "properly_addresses_user_response": True,
+    "account_problem": True,
+    "user_reports_data_problem": False,
+}}
+```
+
+### Example 3
+#### Request
+```
+{{
+    "messages": [
+        {{
+            "role": "user",
+            "content": "Hi My name is Idan and I am writing a memorial book on my family that lived in Antwerp while world war 1. For a part in the book that includes the immigration of my family I am looking for a free for use photos of refugees in Antwerp in the time of world war 1. Maybe you have some storage for public use? Or maybe you have an idea how to help me?"
+        }},
+        {{
+            "role": "assistant",
+            "content": "Zou het mogelijk zijn om M. Brandler te helpen met haar vraag?"
+        }}
+    ]
+}}
+```
+
+#### Response
+```
+{{
+    "properly_addresses_user_response": False,
+    "account_problem": False,
+    "user_reports_data_problem": False,
+}}
+```
+
+
+### Example 4
+#### Request
+```
+{{
+    "messages": [
+        {{
+            "role": "user",
+            "content": "j aimerai savoir comment faire pour obtenir les actes de naissance de mariage et deces d un ancetre m demeurant a Kaster dans les ann\u00e9es 1783 /1790 Bien \u00e0 vous"
+        }},
+        {{
+            "role": "assistant",
+            "content": "Notre moteur de recherche [https://genealogie.arch.be/search/](https://genealogie.arch.be/search/) permet de rechercher des images des actes des registres paroissiaux (jusque 1796) et de l'\u00e9tat civil (\u00e0 partir de 1796). Pour rechercher un acte, il suffit d\u2019entrer le nom de la commune et/ou paroisse o\u00f9 l\u2019acte a \u00e9t\u00e9 \u00e9tabli puis de s\u00e9lectionner le type d\u2019acte souhait\u00e9e. Attention : seuls les actes datant de plus de 100 ans sont mis en ligne. Par ailleurs, tous les registres ne sont pas encore num\u00e9ris\u00e9s. Si le registre qui vous int\u00e9resse n'est pas disponible en ligne, vous devez vous adresser au d\u00e9p\u00f4t des Archives d'\u00c9tat de la province en question qui conserve le registre (des frais de reproduction s'appliquent : [https://www.arch.be/index.php?l=fr&m=en- pratique&r=reproductions](https://www.arch.be/index.php?l=fr&m=en- pratique&r=reproductions)). Pour visualiser les images, vous devez \u00eatre connect\u00e9 avec votre compte utilisateur (identifiant ou adresse mail + mot de passe). Vous pouvez t\u00e9l\u00e9charger jusqu\u2019\u00e0 100 actes par jour. Vous trouverez plus d\u2019informations dans le manuel : [https://genealogie.arch.be/help/Archives-de-l-Etat_manuel-utilisation- sources-genealogique.pdf](https://genealogie.arch.be/help/Archives-de-l- Etat_manuel-utilisation-sources-genealogique.pdf) Pour proc\u00e9der au mieux dans vos recherches, nous vous invitons \u00e0 consulter la page \u00ab Par o\u00f9 commencer \u00bb ([https://genealogie.arch.be/help/beginning/](https://genealogie.arch.be/help/beginning/)) qui vous explique quels types de sources vous pourrez trouver. Cette m\u00e9thode de recherche est la plus appropri\u00e9e quand vous avez une connaissance pr\u00e9cise du lieu (la commune) et une id\u00e9e assez pr\u00e9cise (une fourchette chronologique de quelques ann\u00e9es) de la date. Sans conna\u00eetre ces \u00e9l\u00e9ments, vous serez oblig\u00e9 de "
+        }}
+    ]
+}}
+```
+
+#### Response
+```
+{{
+    "properly_addresses_user_response": True,
+    "account_problem": False,
+    "user_reports_data_problem": False,
+}}
+```
+
+## Your Input
+{input}
